@@ -1,0 +1,8 @@
+title: Tony Sainez
+url: "https://tonysainez.com"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/

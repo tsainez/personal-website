@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: 3.2.2
+        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+
+    - name: Build site
+      run: bundle exec jekyll build
+
+    - name: Archive production artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: site-build
+        path: _site
